@@ -46,6 +46,9 @@ export class RemoveDocumentationTool extends BaseTool {
 
     try {
       // Delete using filter to match any of the provided URLs
+    if (!this.apiClient.qdrantClient) {
+      throw new McpError(ErrorCode.InvalidRequest, "Qdrant client not configured");
+    }
       const result = await this.apiClient.qdrantClient.delete(COLLECTION_NAME, {
         filter: {
           should: args.urls.map(url => ({

@@ -45,6 +45,9 @@ export class SearchDocumentationTool extends BaseTool {
     try {
       const queryEmbedding = await this.apiClient.getEmbeddings(args.query);
       
+    if (!this.apiClient.qdrantClient) {
+      throw new McpError(ErrorCode.InvalidRequest, "Qdrant client not configured");
+    }
       const searchResults = await this.apiClient.qdrantClient.search(COLLECTION_NAME, {
         vector: queryEmbedding,
         limit,

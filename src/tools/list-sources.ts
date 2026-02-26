@@ -33,6 +33,9 @@ export class ListSourcesTool extends BaseTool {
       const sources = new Set<string>();
       
       while (true) {
+    if (!this.apiClient.qdrantClient) {
+      throw new McpError(ErrorCode.InvalidRequest, "Qdrant client not configured");
+    }
         const scroll = await this.apiClient.qdrantClient.scroll(COLLECTION_NAME, {
           with_payload: true,
           with_vector: false, // Optimize network transfer

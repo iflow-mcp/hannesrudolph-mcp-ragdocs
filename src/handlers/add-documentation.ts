@@ -34,6 +34,9 @@ export class AddDocumentationHandler extends BaseHandler {
         );
 
         try {
+    if (!this.apiClient.qdrantClient) {
+      throw new McpError(ErrorCode.InvalidRequest, "Qdrant client not configured");
+    }
           await this.apiClient.qdrantClient.upsert(COLLECTION_NAME, {
             wait: true,
             points,

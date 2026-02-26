@@ -1,11 +1,11 @@
 {
-  "name": "@hannesrudolph/mcp-ragdocs",
+  "name": "@iflow-mcp/hannesrudolph-mcp-ragdocs",
   "version": "1.1.0",
   "description": "An MCP server for semantic documentation search and retrieval using vector databases to augment LLM capabilities.",
   "private": false,
   "type": "module",
   "bin": {
-    "@hannesrudolph/mcp-ragdocs": "./build/index.js"
+    "iflow-mcp_hannesrudolph-mcp-ragdocs": "./build/index.js"
   },
   "files": [
     "build",

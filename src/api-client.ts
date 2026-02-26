@@ -8,25 +8,19 @@ const OPENAI_API_KEY = process.env.OPENAI_API_KEY;
 const QDRANT_URL = process.env.QDRANT_URL;
 const QDRANT_API_KEY = process.env.QDRANT_API_KEY;
 
-if (!QDRANT_URL) {
-  throw new Error('QDRANT_URL environment variable is required for cloud storage');
-}
-
-if (!QDRANT_API_KEY) {
-  throw new Error('QDRANT_API_KEY environment variable is required for cloud storage');
-}
-
 export class ApiClient {
-  qdrantClient: QdrantClient;
+  qdrantClient?: QdrantClient;
   openaiClient?: OpenAI;
   browser: any;
 
   constructor() {
     // Initialize Qdrant client with cloud configuration
-    this.qdrantClient = new QdrantClient({
-      url: QDRANT_URL,
-      apiKey: QDRANT_API_KEY,
-    });
+    if (QDRANT_URL && QDRANT_API_KEY) {
+      this.qdrantClient = new QdrantClient({
+        url: QDRANT_URL,
+        apiKey: QDRANT_API_KEY,
+      });
+    }
 
     // Initialize OpenAI client if API key is provided
     if (OPENAI_API_KEY) {
@@ -71,6 +65,12 @@ export class ApiClient {
   }
 
   async initCollection(COLLECTION_NAME: string) {
+    if (!this.qdrantClient) {
+      throw new McpError(
+        ErrorCode.InvalidRequest,
+        'Qdrant client not configured. Please set QDRANT_URL and QDRANT_API_KEY environment variables.'
+      );
+    }
     try {
       const collections = await this.qdrantClient.getCollections();
       const exists = collections.collections.some(c => c.name === COLLECTION_NAME);
